@@ -4,5 +4,6 @@
   "text.sleepwarp.players_sleeping.more_required": "%s Spieler schlafen. %s mehr nötig, um die Zeit vorzuspulen.",
   "text.sleepwarp.day": "Tag %s",
   "text.sleepwarp.until_thunderstorm": "%ss bis das Gewitter vorbei ist.",
-  "text.sleepwarp.until_dawn": "%ss bis zum Tagesanbruch."
+  "text.sleepwarp.until_dawn": "%ss bis zum Tagesanbruch.",
+  "sleepwarp.midnightconfig.tick_block_entities.tooltip": "(d.h. Ofen)"
 }

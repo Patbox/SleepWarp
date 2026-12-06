@@ -3,16 +3,20 @@ package me.thegiggitybyte.sleepwarp;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import static net.minecraft.commands.Commands.literal;
 
 public class Commands {
     static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            var sleepWarpCommand = dispatcher.register(literal("sleepwarp").requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_MODERATORS)));
+            var sleepWarpCommand = dispatcher.register(literal("sleepwarp")
+                    .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("sleepwarp", "command"), PermissionLevel.MODERATORS)));
             dispatcher.register(literal("sleep").redirect(sleepWarpCommand));
             
             var statusCommand = literal("status").executes(Commands::executeStatusCommand).build();

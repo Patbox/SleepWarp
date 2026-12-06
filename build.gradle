@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id "com.modrinth.minotaur" version "2.+"
     id 'maven-publish'
 }
@@ -10,6 +10,7 @@ repositories {
     maven { url "https://maven.terraformersmc.com/releases/"}
     maven { url 'https://api.modrinth.com/maven' }
     maven { url = "https://maven.nucleoid.xyz/" }
+    maven { url "https://maven.midnightdust.eu/releases" }
 }
 
 base {
@@ -24,7 +25,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     implementation include("xyz.nucleoid:server-translations-api:${project.server_translation_version}")
-    implementation include ("maven.modrinth:midnightlib:${project.midnightlib_version}-fabric")
+    implementation include ("eu.midnightdust:midnightlib:${project.midnightlib_version}-fabric")
 }
 
 loom {
